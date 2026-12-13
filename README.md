@@ -1,6 +1,10 @@
 # cl-tensor
 
+> [!WARNING]
 > **Work in progress.** This project is under development; expect missing features and breaking changes.
+
+> [!NOTE]
+> This project was made largely or entirely with AI.
 
 NumPy-like N-dimensional tensors for Common Lisp, built on
 [trivial-simd](https://github.com/takeiteasy/trivial-simd) and `trivial-simd/blas`.
