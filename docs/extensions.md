@@ -135,7 +135,7 @@ See [dispatch measurements](extensions-performance.md) for built-in storage and 
 
 ## Limitations
 
-- Staged executors and elementwise fallback retain O(output elements) scratch. Reduction, normalization, matmul and conversion fallback pack complete custom-storage inputs: [#10](https://github.com/communal-software/cl-tensor/issues/10).
+- Staged executors and elementwise fallback retain O(output elements) scratch. Reduction, normalization, matmul and conversion fallback pack complete custom-storage inputs: [#10](https://github.com/takeiteasy/cl-tensor/issues/10).
 - Production weight formats and model integration belong to the inference project: cl-inference #1.
 
 [^registry]: Descriptor replacement requires a fresh Lisp image. Reloading methods on an existing descriptor class is supported; duplicate registration does not replace its metadata. Concurrent registry mutation is outside the protocol.

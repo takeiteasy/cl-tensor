@@ -57,7 +57,7 @@ Device reductions accept f32 and [native-capable f64](device-f64.md). F64 operan
 
 ## Limitations
 
-- Irregular reductions can require O(input elements) packing, and out-forms use O(output elements) scratch: [#7](https://github.com/communal-software/cl-tensor/issues/7).
+- Irregular reductions can require O(input elements) packing, and out-forms use O(output elements) scratch: [#7](https://github.com/takeiteasy/cl-tensor/issues/7).
 - Native integer and complex row batching remains upstream work: trivial-simd #148.
 
 [^scratch]: Whole contiguous reductions use upstream vector reducers. Compatible layouts use contiguous inner-row batches; other layouts pack logical rows. Out-forms compute into temporary storage and scatter only after reduction succeeds.

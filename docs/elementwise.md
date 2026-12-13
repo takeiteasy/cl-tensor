@@ -83,8 +83,8 @@ The optional GPU extension executes these APIs on f32, [native-capable f64](devi
 
 ## Limitations
 
-- General output validation uses O(element count) workspace when the sorted-stride uniqueness proof fails: [#5](https://github.com/communal-software/cl-tensor/issues/5), trivial-simd #150.
-- Mixed Lisp/foreign storage conservatively snapshots inputs, including disjoint memory: [#6](https://github.com/communal-software/cl-tensor/issues/6), trivial-simd #151.
+- General output validation uses O(element count) workspace when the sorted-stride uniqueness proof fails: [#5](https://github.com/takeiteasy/cl-tensor/issues/5), trivial-simd #150.
+- Mixed Lisp/foreign storage conservatively snapshots inputs, including disjoint memory: [#6](https://github.com/takeiteasy/cl-tensor/issues/6), trivial-simd #151.
 
 [^scalar-out]: Scalars have shape `nil`, so scalar-only arithmetic requires a rank-zero output. `select!` also broadcasts its mask. Scalar-only `compare!` uses its `:u8` output as numeric context, so operands must be in-range integers.
 [^execution]: Built-in backend-storage execution uses one upstream N-D call. Native-supported operations traverse signed and broadcast strides in C, using bulk kernels where available and scalar system math for activations. Complex operations, remaining conversion pairs and fallback configurations traverse storage directly in Lisp. See [workspace limitations](#limitations) for snapshot and layout-validation costs. Exceptional floating-point behavior follows trivial-simd and the active Lisp floating-point environment.

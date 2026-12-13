@@ -62,8 +62,8 @@ The suite fails explicitly when native f64 is unavailable. See [testing](testing
 
 ## Limitations
 
-- F64 matrix products, gather and fused expressions are excluded: [#32](https://github.com/communal-software/cl-tensor/issues/32). Matrix prerequisites remain [cl-gpu #71](https://github.com/communal-software/cl-gpu/issues/71), with backend parity tracked in [cl-gpu #86](https://github.com/communal-software/cl-gpu/issues/86).
-- Metal f64 tensors are rejected, including storage-only allocation and transfers. Optional software emulation is separate: [cl-gpu #56](https://github.com/communal-software/cl-gpu/issues/56).
+- F64 matrix products, gather and fused expressions are excluded: [#32](https://github.com/takeiteasy/cl-tensor/issues/32). Matrix prerequisites remain [cl-gpu #71](https://github.com/takeiteasy/cl-gpu/issues/71), with backend parity tracked in [cl-gpu #86](https://github.com/takeiteasy/cl-gpu/issues/86).
+- Metal f64 tensors are rejected, including storage-only allocation and transfers. Optional software emulation is separate: [cl-gpu #56](https://github.com/takeiteasy/cl-gpu/issues/56).
 - Synchronous calls and full-result destination staging retain the [device staging limitation](device.md#limitations).
 
 [^capability]: Missing native support signals `cl-gpu:gpu-unsupported-capability`, a `gpu-error`, before device result/scratch allocation, upload packing, metadata uploads or launches. Its readers identify the device, operation and f64 element type. Underlying cl-gpu storage can exist on incapable devices; the tensor adapter rejects wrapping it.

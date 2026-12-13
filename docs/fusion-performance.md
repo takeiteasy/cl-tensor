@@ -34,8 +34,8 @@ The benchmark validates every case against a reference before measuring warmed c
 
 ## Limitations
 
-- Full-result staging and complete-row packing remain tracked in [#13](https://github.com/communal-software/cl-tensor/issues/13).
-- Strided packing and per-row/pass setup remain tracked in [#14](https://github.com/communal-software/cl-tensor/issues/14).
+- Full-result staging and complete-row packing remain tracked in [#13](https://github.com/takeiteasy/cl-tensor/issues/13).
+- Strided packing and per-row/pass setup remain tracked in [#14](https://github.com/takeiteasy/cl-tensor/issues/14).
 - Results describe these shapes, this backend and this machine. They do not establish a universal crossover or speed guarantee. Select executor thresholds using application workloads.
 
 [^measurement]: Warm timing is the median of three ten-call averages after three warm-up calls. SBCL allocation is the byte-counter difference over ten calls after a full GC, including allocations in worker threads. The first-call column measures the first invocation of each benchmark case; compilation is excluded, and kernel initialization can be shared with earlier cases. Timer and allocation-counter granularity contribute variation.

@@ -17,7 +17,7 @@ With `cl-tensor/gpu` loaded, f32 device inputs return device-resident results fo
 ;; f32 result: ((4 2))
 ```
 
-Encoded operands work on either side, with the same vector, batch, broadcasting and alias rules. A foreign `:u16` storage view carries `:f16` or `:bf16` as its tensor dtype. Contiguous weight rows are consumed directly by [trivial-simd's encoded kernels](https://github.com/communal-software/trivial-simd/blob/trunk/docs/encoded-matmul.md), without an f32 weight buffer. Irregular layouts pack encoded bits or f32 activations and scatter output; buffers are reused across batches. Inputs that overlap the destination are snapshotted before writes.[^encoded]
+Encoded operands work on either side, with the same vector, batch, broadcasting and alias rules. A foreign `:u16` storage view carries `:f16` or `:bf16` as its tensor dtype. Contiguous weight rows are consumed directly by [trivial-simd's encoded kernels](https://github.com/takeiteasy/trivial-simd/blob/trunk/docs/encoded-matmul.md), without an f32 weight buffer. Irregular layouts pack encoded bits or f32 activations and scatter output; buffers are reused across batches. Inputs that overlap the destination are snapshotted before writes.[^encoded]
 
 
 ## Shapes

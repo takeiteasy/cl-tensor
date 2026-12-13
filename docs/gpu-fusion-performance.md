@@ -26,9 +26,9 @@ Inputs and destinations are preallocated outside timing. Allocating measurements
 
 ## Limitations
 
-- Full-shape reduction operands and conditional demand masks retain temporary GPU storage: [upstream #83](https://github.com/communal-software/cl-gpu/issues/83).
-- Calls synchronize and destination forms stage full results: [#22](https://github.com/communal-software/cl-tensor/issues/22).
-- GPU plan lookup takes a short shared lock; concurrent-call contention is tracked in [#31](https://github.com/communal-software/cl-tensor/issues/31).
+- Full-shape reduction operands and conditional demand masks retain temporary GPU storage: [upstream #83](https://github.com/takeiteasy/cl-gpu/issues/83).
+- Calls synchronize and destination forms stage full results: [#22](https://github.com/takeiteasy/cl-tensor/issues/22).
+- GPU plan lookup takes a short shared lock; concurrent-call contention is tracked in [#31](https://github.com/takeiteasy/cl-tensor/issues/31).
 - These measurements describe one shape and machine; they establish no universal speed guarantee or device-memory bound.
 
 [^measurement]: Warm timing is the median of three ten-call averages after three warm-up calls. First-call allocating timings stop before validation and result release. First-call timing includes lazy kernel preparation, but pipelines can be shared with earlier cases; named allocating/out functions share plans. Lisp allocation is the SBCL byte-counter difference across ten additional complete calls. Transfers, reference validation, input construction and output allocation for destination forms are excluded. Timer and allocation-counter granularity contribute variation.

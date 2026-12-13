@@ -63,8 +63,8 @@ Device normalization accepts f32 and [native-capable f64](device-f64.md). F64 op
 
 ## Limitations
 
-- Normalization uses full-result scratch, and portable f64 weight/output stages allocate per element: [#8](https://github.com/communal-software/cl-tensor/issues/8).
-- Irregular groups use the reduction packing helper: [#7](https://github.com/communal-software/cl-tensor/issues/7).
+- Normalization uses full-result scratch, and portable f64 weight/output stages allocate per element: [#8](https://github.com/takeiteasy/cl-tensor/issues/8).
+- Irregular groups use the reduction packing helper: [#7](https://github.com/takeiteasy/cl-tensor/issues/7).
 
 [^precision]: F32 widened softmax sums the stored single-float exponentials in double precision, then rounds the reciprocal to single precision. Widened RMSNorm sums single-float squares in double precision, then rounds the mean before adding epsilon. Widening sums does not prevent single-float square overflow.
 [^execution]: Reduction helpers reuse compatible inner rows and pack irregular layouts. Typed loops handle Lisp vectors and foreign views directly. Normalized values occupy independent storage; weights are applied there, then a same-dtype N-D conversion copies into the destination. See [execution measurements](normalization-performance.md).

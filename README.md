@@ -3,7 +3,7 @@
 > **Work in progress.** This project is under development; expect missing features and breaking changes.
 
 NumPy-like N-dimensional tensors for Common Lisp, built on
-[trivial-simd](https://github.com/communal-software/trivial-simd) and `trivial-simd/blas`.
+[trivial-simd](https://github.com/takeiteasy/trivial-simd) and `trivial-simd/blas`.
 
 ```lisp
 (ql:quickload :cl-tensor)
@@ -31,7 +31,7 @@ Construct, index and copy strided tensors; reshape and slice views; broadcast ar
 - [Conversion](docs/conversion.md)
 - [Testing](docs/testing.md)
 
-Work is tracked at <https://github.com/communal-software/cl-tensor/issues>.
+Work is tracked at <https://github.com/takeiteasy/cl-tensor/issues>.
 
 ## License
 

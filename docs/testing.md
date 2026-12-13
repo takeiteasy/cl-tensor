@@ -19,7 +19,7 @@ GitHub Actions runs the CPU FiveAM suite. GPU tests and benchmarks are separate 
 
 Changes confined to `docs/**`, Markdown files or `LICENSE` skip ordinary CI. Mixed code/documentation changes run CI. Tags and manual runs always select the full eight-job matrix. A newer run cancels an older run for the same pull request or ref.[^ci-filter]
 
-Choose **Actions → CI → Run workflow** to run the full matrix on a selected branch or tag. The full matrix is currently eight jobs: SBCL on all three platforms with both backends, plus ECL on macOS with both backends. Linux ECL jobs are excluded while the threaded-executor runtime crash is being investigated ([issue #35](https://github.com/communal-software/cl-tensor/issues/35)).
+Choose **Actions → CI → Run workflow** to run the full matrix on a selected branch or tag. The full matrix is currently eight jobs: SBCL on all three platforms with both backends, plus ECL on macOS with both backends. Linux ECL jobs are excluded while the threaded-executor runtime crash is being investigated ([issue #35](https://github.com/takeiteasy/cl-tensor/issues/35)).
 
 CI builds the pinned `trivial-simd` shared library before loading tests and verifies the requested backend and source directories. Its logs include the dependency commit, Lisp version and selected backend. Dependencies are installed without a cache.
 
@@ -207,8 +207,8 @@ Gather checks cover scalar and batched token indices, negative and out-of-range 
 
 ## Limitations
 
-- Ubuntu 24.04's SBCL 2.2.9 on x86-64 cannot load the pinned `trivial-simd` SIMD definitions, including with the native or Lisp backend selected. CI uses SBCL 2.6.8: [upstream #89](https://github.com/communal-software/trivial-simd/issues/89).
-- The experimental ARM64 CCL `1.13 (v1.13-459-g690ff7ea)` build can crash or end compiled normalization reference checks prematurely while reporting success. Its green summary does not establish complete normalization coverage: [#9](https://github.com/communal-software/cl-tensor/issues/9). SBCL native/Lisp and ECL execute the full checks.
+- Ubuntu 24.04's SBCL 2.2.9 on x86-64 cannot load the pinned `trivial-simd` SIMD definitions, including with the native or Lisp backend selected. CI uses SBCL 2.6.8: [upstream #89](https://github.com/takeiteasy/trivial-simd/issues/89).
+- The experimental ARM64 CCL `1.13 (v1.13-459-g690ff7ea)` build can crash or end compiled normalization reference checks prematurely while reporting success. Its green summary does not establish complete normalization coverage: [#9](https://github.com/takeiteasy/cl-tensor/issues/9). SBCL native/Lisp and ECL execute the full checks.
 
 [^seed]: SBCL runs use a fixed seed, so failures reproduce. Other Lisps seed from the clock.
 [^backend]: The backend binding is an upstream test hook, not a cl-tensor public API. Use `:native` only when the native library is available; ARM64 does not provide the `:sbcl` SIMD backend.

@@ -129,12 +129,12 @@ Run [the embedding example](../examples/gpu-gather.lisp) for explicit uploads, b
 
 ## Limitations
 
-- F64 requires native capability and excludes matrix products, gather and fusion: [f64 limitations](device-f64.md#limitations). Complex device storage is unsupported: [#28](https://github.com/communal-software/cl-tensor/issues/28).
-- Joins lack GPU dispatch: [#29](https://github.com/communal-software/cl-tensor/issues/29). Unsupported calls signal errors without implicit downloads.
-- Calls synchronize, destination forms retain full-result scratch, allocating gather retains an extra result buffer, and copies sharing a root buffer conservatively stage even disjoint ranges: [#22](https://github.com/communal-software/cl-tensor/issues/22).
-- Irregular destination uniqueness checks may require O(output elements) host metadata workspace: [#5](https://github.com/communal-software/cl-tensor/issues/5).
-- Upstream kernels use one threadgroup per reduction group and upload layout metadata per call: [cl-gpu #74](https://github.com/communal-software/cl-gpu/issues/74), [cl-gpu #49](https://github.com/communal-software/cl-gpu/issues/49).
-- Generic elementwise indexing decodes every axis per element: [cl-gpu #76](https://github.com/communal-software/cl-gpu/issues/76).
+- F64 requires native capability and excludes matrix products, gather and fusion: [f64 limitations](device-f64.md#limitations). Complex device storage is unsupported: [#28](https://github.com/takeiteasy/cl-tensor/issues/28).
+- Joins lack GPU dispatch: [#29](https://github.com/takeiteasy/cl-tensor/issues/29). Unsupported calls signal errors without implicit downloads.
+- Calls synchronize, destination forms retain full-result scratch, allocating gather retains an extra result buffer, and copies sharing a root buffer conservatively stage even disjoint ranges: [#22](https://github.com/takeiteasy/cl-tensor/issues/22).
+- Irregular destination uniqueness checks may require O(output elements) host metadata workspace: [#5](https://github.com/takeiteasy/cl-tensor/issues/5).
+- Upstream kernels use one threadgroup per reduction group and upload layout metadata per call: [cl-gpu #74](https://github.com/takeiteasy/cl-gpu/issues/74), [cl-gpu #49](https://github.com/takeiteasy/cl-gpu/issues/49).
+- Generic elementwise indexing decodes every axis per element: [cl-gpu #76](https://github.com/takeiteasy/cl-gpu/issues/76).
 
 [^staging]: Destination forms compute into independent GPU storage, wait for successful completion, then copy into the destination and wait again. Tensor values stay on the device throughout computation and copying; layout metadata is uploaded from the host. The CPU executor hook does not schedule GPU kernels.
 

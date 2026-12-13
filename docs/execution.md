@@ -64,8 +64,8 @@ Reduction and fusion computation failures leave supplied destinations unchanged.
 ## Limitations
 
 - The executor must guarantee complete, disjoint coverage and completion; core does not retain an O(group count) coverage map.
-- Single contractions remain sequential: [#18](https://github.com/communal-software/cl-tensor/issues/18).
-- Per-call executor overrides are unsupported: [#20](https://github.com/communal-software/cl-tensor/issues/20).
+- Single contractions remain sequential: [#18](https://github.com/takeiteasy/cl-tensor/issues/18).
+- Per-call executor overrides are unsupported: [#20](https://github.com/takeiteasy/cl-tensor/issues/20).
 - Automatic elementwise/normalization scheduling and built-in pool management are outside this interface.
 - More workers can increase overhead and scratch allocation. Choose thresholds using [complete-call measurements](fusion-performance.md).
 
